@@ -1,0 +1,6 @@
+ara330-bin
+.crystal/
+lib/
+*.dwarf
+__pycache__/
+*.pyc
