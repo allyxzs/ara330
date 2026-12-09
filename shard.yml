@@ -1,0 +1,10 @@
+name: ara330
+version: 1.0.0
+description: "ARA 330 — Agente de álgebra abstrata em Crystal"
+authors:
+  - allyxzs
+license: MIT
+crystal: 1.22.3
+targets:
+  ara330:
+    main: src/main.cr
