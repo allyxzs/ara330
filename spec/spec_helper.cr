@@ -1,0 +1,6 @@
+require "spec"
+require "../src/ara330/grupo"
+require "../src/ara330/anel"
+require "../src/ara330/corpo"
+require "../src/ara330/polinomio"
+require "../src/ara330/cli"
