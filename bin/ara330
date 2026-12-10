@@ -1,0 +1,29 @@
+#!/bin/sh
+# ARA 330 — lançador: compila o binário se necessário e o executa.
+set -e
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+BIN="$DIR/ara330-bin"
+if [ ! -x "$BIN" ]; then
+  PRECISA=1
+else
+  MAIS_NOVO=$(find "$DIR/src" -name '*.cr' -newer "$BIN" 2>/dev/null | head -1)
+  if [ -n "$MAIS_NOVO" ]; then
+    PRECISA=1
+  else
+    PRECISA=0
+  fi
+fi
+if [ "$PRECISA" = "1" ]; then
+  if command -v crystal >/dev/null 2>&1; then
+    CRYSTAL_BIN="crystal"
+  elif [ -x "$HOME/crystal-1.22.3-1/bin/crystal" ]; then
+    CRYSTAL_BIN="$HOME/crystal-1.22.3-1/bin/crystal"
+  elif [ -x "$HOME/crystal-1.22.3/bin/crystal" ]; then
+    CRYSTAL_BIN="$HOME/crystal-1.22.3/bin/crystal"
+  else
+    echo "Crystal não encontrado. Instale o Crystal 1.22.3 e tente novamente." >&2
+    exit 1
+  fi
+  (cd "$DIR" && "$CRYSTAL_BIN" build src/main.cr -o ara330-bin --release)
+fi
+exec "$BIN" "$@"
